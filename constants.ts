@@ -67,6 +67,83 @@ export const EXPERIENCE: Experience[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "proj-7",
+    title: "Aurea Luxury Salon",
+    subtitle: "Luxury Hair & Beauty Experience",
+    description: "A premium salon and beauty experience designed as a private digital sanctuary. Aurea presents bespoke hair, makeup, skin, nail, and spa treatments through curated service discovery, master stylist profiles, immersive before-and-after galleries, package browsing, editorial content, FAQs, and a concierge booking flow.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Responsive UI", "Booking Experience"],
+    metrics: [
+      { label: "Guest Experience", value: "5,000+" },
+      { label: "Professional Staff", value: "30+" },
+      { label: "Couture Awards", value: "50+" }
+    ],
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+    category: "Frontend",
+    featured: true,
+    link: "https://salon-nine-ashen.vercel.app/",
+    architecture: {
+      layers: [
+        { name: "Luxury Presentation", description: "Editorial landing experience with premium typography, immersive imagery, responsive layouts, and motion-led transitions built around the Aurea brand.", tech: ["React", "TypeScript", "Tailwind CSS"] },
+        { name: "Service Discovery", description: "Filterable treatment catalog covering hair, makeup, skin care, nails, and massage with detailed treatments, pricing, duration, and booking actions.", tech: ["Responsive UI", "Interactive Filters", "Motion"] },
+        { name: "Concierge Journey", description: "Connected booking, stylist, package, testimonial, journal, FAQ, and location sections that guide visitors from inspiration to reservation.", tech: ["Booking Flow", "Form UX", "Content Sections"] }
+      ]
+    },
+    performanceImprovements: [
+      "Organized a large treatment catalog into clear service categories for faster browsing and comparison.",
+      "Used curated image assets and responsive presentation patterns to maintain a premium experience across screen sizes.",
+      "Connected service discovery, package selection, stylist profiles, and concierge forms into one continuous booking journey."
+    ],
+    engineeringConstraints: [
+      "Balancing a high-end editorial visual language with practical service discovery and booking actions.",
+      "Presenting dense treatment, pricing, stylist, and location information without losing the sense of calm and exclusivity.",
+      "Keeping the gallery, package, journal, FAQ, and reservation content coherent across responsive layouts."
+    ],
+    businessImpact: "Transforms a salon website into a complete digital concierge experience that builds trust, showcases artistry, and guides high-intent guests toward bespoke reservations.",
+    technicalTradeOffs: [
+      { decision: "Editorial Visual Storytelling", justification: "Prioritized immersive imagery and refined spacing to communicate the salon's premium positioning before asking visitors to book." },
+      { decision: "Structured Service Categories", justification: "Grouped a broad treatment offering into recognizable categories so guests can explore quickly without sacrificing detail." }
+    ]
+  },
+  {
+    id: "proj-6",
+    title: "Sahjanand Hardware & Tools",
+    subtitle: "Full-Stack Industrial Machinery & Hardware Catalog with Real-Time B2B Quotation (RFQ) System & Complete Admin CMS",
+    description: "A high-performance, full-stack B2B commerce and industrial catalog platform built for Sahjanand Hardware & Tools. It provides engineers and procurement teams with live multi-attribute tool discovery, comprehensive technical specification sheets, an interactive B2B RFQ quotation engine with instant WhatsApp integration, and unit/EMI industrial calculators. It also includes an authenticated Admin CMS with instant live push synchronization, leadership and milestone managers, and a full inquiry CRM.",
+    tags: ["React 18", "TypeScript", "Tailwind CSS", "Express.js", "Node.js", "PHP 8", "Motion", "Lucide React", "LocalStorage", "JSON Persistence"],
+    metrics: [
+      { label: "Catalog Discovery", value: "Multi-Attribute" },
+      { label: "B2B Workflow", value: "RFQ + WhatsApp" },
+      { label: "Operations", value: "Admin CMS" }
+    ],
+    image: "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80",
+    category: "System",
+    featured: true,
+    link: "https://sahjanandhardware.com",
+    github: "https://github.com/parsanameet8/sahjanand-hardware-tools",
+    architecture: {
+      layers: [
+        { name: "Commerce Experience", description: "Responsive industrial catalog with multi-attribute discovery, technical specification sheets, and product-focused procurement flows.", tech: ["React 18", "TypeScript", "Tailwind CSS"] },
+        { name: "Quotation & Operations", description: "Interactive RFQ engine connected to instant WhatsApp handoff, unit and EMI calculators, inquiry CRM, and authenticated CMS workflows.", tech: ["Express.js", "Node.js", "PHP 8"] },
+        { name: "Persistence Layer", description: "Local-first content and operational data persistence with JSON-backed storage and live push synchronization for administration workflows.", tech: ["LocalStorage", "JSON Database", "Live Sync"] }
+      ]
+    },
+    performanceImprovements: [
+      "Designed live multi-attribute discovery so procurement teams can narrow large industrial catalogs quickly.",
+      "Connected RFQ submissions directly to WhatsApp to reduce friction between product selection and supplier communication.",
+      "Used compressed image handling and responsive Motion interactions to keep the catalog experience fluid across devices."
+    ],
+    engineeringConstraints: [
+      "Presenting dense technical specifications without overwhelming engineers and procurement teams.",
+      "Keeping public catalog content and authenticated CMS workflows synchronized across operational updates.",
+      "Supporting practical industrial purchasing calculations alongside a complete inquiry management workflow."
+    ],
+    businessImpact: "Turned a traditional industrial hardware catalog into a connected B2B procurement system that helps customers discover tools, calculate requirements, request quotations, and continue the conversation instantly through WhatsApp.",
+    technicalTradeOffs: [
+      { decision: "Local-first JSON Persistence", justification: "Selected for a lightweight operational CMS and fast content updates while keeping the platform practical for the current business workflow." },
+      { decision: "WhatsApp as RFQ Handoff", justification: "Used the channel already familiar to the business and its customers to shorten the path from a structured quotation request to human follow-up." }
+    ]
+  },
+  {
     id: "proj-5",
     title: "Sterlife Pharma",
     subtitle: "High-Performance Pharmaceutical Digital Hub",
@@ -80,7 +157,7 @@ export const PROJECTS: Project[] = [
     image: "https://images.unsplash.com/photo-1563213126-a4273aed2016?auto=format&fit=crop&q=80&w=1200",
     category: "System",
     featured: true,
-    link: "https://meet-parsana.vercel.app/",
+    link: "https://sterlife-sandip-parsana.vercel.app/",
     architecture: {
       layers: [
         { name: "Intelligence Layer", description: "AIConsultant & InteractionChecker powered by Gemini-3-Flash for contraindication analysis.", tech: ["Gemini AI", "NLP"] },
@@ -116,7 +193,7 @@ export const PROJECTS: Project[] = [
     image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=800",
     category: "System",
     featured: true,
-    link: "https://meet-parsana.vercel.app/",
+    link: "https://glowaura-gamma.vercel.app/",
     architecture: {
       layers: [
         { name: "Presentation", description: "Physics-based interaction layer with custom Framer Motion orchestration.", tech: ["React", "Tailwind"] },
@@ -152,7 +229,7 @@ export const PROJECTS: Project[] = [
     image: "https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&q=80&w=800",
     category: "System",
     featured: true,
-    link: "https://meet-parsana.vercel.app/",
+    link: "https://meet-parsana-portfolio-wzis.vercel.app/",
     architecture: {
       layers: [
         { name: "Core Engine", description: "Modern React architecture optimized for rapid hydration and smooth state transitions.", tech: ["React 19", "TypeScript"] },

@@ -93,9 +93,8 @@ const MetricItem: React.FC<{ value: number; label: string; suffix?: string; inde
 
 export const Hero: React.FC = () => {
   const metrics = useMemo(() => {
-    const startYear = 2021; 
-    const years = new Date().getFullYear() - startYear;
-    const totalProjects = PROJECTS.length;
+    const years = 1;
+    const totalProjects = 2;
     const totalSkills = SKILLS.reduce((acc, skill) => acc + skill.items.length, 0);
     return { years, totalProjects, totalSkills };
   }, []);

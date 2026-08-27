@@ -359,7 +359,7 @@ export const Projects: React.FC = () => {
   return (
     <div className="min-h-screen bg-black">
       {/* Header Section */}
-      <div className="pt-24 md:pt-56 pb-8 md:pb-24 bg-neutral-950 border-b border-white/5 relative overflow-hidden">
+      <div className="pt-12 md:pt-24 pb-8 md:pb-16 bg-neutral-950 border-b border-white/5 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-blue-500/5 blur-[100px] pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 relative z-10 overflow-visible">
           <motion.div
@@ -367,12 +367,12 @@ export const Projects: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            <div className="text-[8px] md:text-[12px] font-mono font-black text-blue-500 uppercase tracking-[0.4em] md:tracking-[0.7em] mb-4 md:mb-12">System_Archive</div>
-            <h1 className="text-4xl md:text-7xl lg:text-8xl xl:text-9xl font-bold mb-6 md:mb-12 tracking-tight text-white leading-[1.1] md:leading-[1.05]">
+            <div className="text-[8px] md:text-[11px] font-mono font-black text-blue-500 uppercase tracking-[0.4em] md:tracking-[0.6em] mb-4 md:mb-8">System_Archive</div>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 md:mb-8 tracking-tight text-white leading-[1.05]">
               Resilient <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-700 via-white to-neutral-700">Digital Engines</span>
             </h1>
-            <p className="text-base md:text-2xl text-neutral-400 max-w-4xl font-light leading-relaxed">
+            <p className="text-base md:text-xl text-neutral-400 max-w-3xl font-light leading-relaxed">
               Exposing the technical architecture and optimization strategies behind enterprise-grade systems designed for performance, security, and global scale.
             </p>
           </motion.div>
@@ -381,9 +381,9 @@ export const Projects: React.FC = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 1 }}
-            className="mt-8 md:mt-24 flex flex-wrap items-center gap-4"
+            className="mt-8 md:mt-12 flex flex-wrap items-center gap-4"
           >
-            <div className="flex flex-wrap bg-neutral-900/90 backdrop-blur-3xl p-1.5 md:p-3 rounded-xl md:rounded-[3rem] border border-white/10 shadow-2xl">
+            <div className="flex flex-wrap bg-neutral-900/90 backdrop-blur-3xl p-1.5 md:p-2 rounded-xl md:rounded-2xl border border-white/10 shadow-2xl">
               {categories.map((cat) => (
                 <button
                   key={cat}
@@ -391,7 +391,7 @@ export const Projects: React.FC = () => {
                     setActiveFilter(cat);
                     setExpandedId(null);
                   }}
-                  className={`relative px-4 md:px-12 lg:px-14 py-2.5 md:py-6 lg:py-7 text-[9px] md:text-[12px] font-mono font-black tracking-widest uppercase transition-all duration-300 rounded-lg md:rounded-3xl flex items-center gap-2 md:gap-4 overflow-hidden ${
+                  className={`relative px-4 md:px-7 lg:px-9 py-2.5 md:py-3.5 lg:py-4 text-[9px] md:text-[11px] font-mono font-black tracking-widest uppercase transition-all duration-300 rounded-lg md:rounded-xl flex items-center gap-2 md:gap-3 overflow-hidden ${
                     activeFilter === cat ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'
                   }`}
                 >
@@ -404,7 +404,7 @@ export const Projects: React.FC = () => {
                   {activeFilter === cat && (
                     <motion.div
                       layoutId="activeTab"
-                      className="absolute inset-0 bg-blue-600/20 border border-blue-500/50 rounded-lg md:rounded-3xl -z-0"
+                      className="absolute inset-0 bg-blue-600/20 border border-blue-500/50 rounded-lg md:rounded-xl -z-0"
                     />
                   )}
                 </button>
@@ -415,24 +415,24 @@ export const Projects: React.FC = () => {
       </div>
 
       {/* Projects List */}
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-48">
-        <div className="grid gap-16 md:gap-40">
+      <div className="max-w-7xl mx-auto px-6 py-12 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
           {filteredProjects.map((project) => (
             <motion.div 
               layout
               key={project.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`p-5 md:p-12 lg:p-16 xl:p-24 rounded-2xl md:rounded-[6rem] bg-neutral-900/40 border transition-all duration-700 relative overflow-hidden ${
+              className={`group rounded-2xl md:rounded-[2.5rem] overflow-hidden bg-neutral-900/40 border transition-all duration-700 relative ${
                 expandedId === project.id 
                 ? 'border-blue-500/40 bg-neutral-900/70 shadow-2xl' 
                 : 'border-white/5 hover:border-white/15'
               }`}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-24 items-start">
+              <div className="flex flex-col">
                 {/* Media Container */}
-                <div className="lg:col-span-7 relative overflow-visible">
-                  <div className="relative aspect-[16/10] rounded-xl md:rounded-[3rem] lg:rounded-[4rem] xl:rounded-[5rem] overflow-hidden bg-neutral-950 border border-white/10 shadow-xl">
+                <div className="relative overflow-visible">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-neutral-950 border-b border-white/10 shadow-xl">
                     <img 
                       src={project.image} 
                       alt={project.title} 
@@ -441,25 +441,25 @@ export const Projects: React.FC = () => {
                       }`}
                     />
                     
-                    <div className="absolute top-3 left-3 md:top-10 md:left-10 xl:top-12 xl:left-12 flex gap-2">
-                      <span className="px-3 py-1 md:px-6 md:py-3 xl:px-8 xl:py-4 rounded-full bg-black/80 backdrop-blur-3xl border border-white/10 text-[7px] md:text-[9px] xl:text-[10px] font-mono font-black text-blue-400 tracking-[0.2em] md:tracking-[0.3em] uppercase">
+                    <div className="absolute top-4 left-4 md:top-6 md:left-6 flex gap-2">
+                      <span className="px-3 py-1.5 rounded-full bg-black/80 backdrop-blur-3xl border border-white/10 text-[8px] font-mono font-black text-blue-400 tracking-[0.2em] uppercase">
                         {project.category}
                       </span>
                     </div>
 
-                    <div className="absolute bottom-3 right-3 md:bottom-10 md:right-10 xl:bottom-12 xl:right-12 flex flex-col sm:flex-row gap-2">
+                    <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 flex flex-col sm:flex-row gap-2">
                       {project.github && (
                         <button 
                           onClick={() => window.open(project.github, '_blank')} 
-                          className="p-2 md:p-5 xl:p-6 bg-black/80 backdrop-blur-3xl border border-white/10 rounded-lg md:rounded-2xl xl:rounded-3xl text-white hover:text-blue-400 transition-all shadow-xl"
+                          className="p-2.5 md:p-3.5 bg-black/80 backdrop-blur-3xl border border-white/10 rounded-lg md:rounded-xl text-white hover:text-blue-400 transition-all shadow-xl"
                         >
-                          <Github className="w-4 h-4 md:w-6 md:h-6 xl:w-8 xl:h-8" />
+                          <Github className="w-4 h-4 md:w-5 md:h-5" />
                         </button>
                       )}
                       {project.link && (
                         <button 
                           onClick={() => window.open(project.link, '_blank')} 
-                          className="px-4 py-2 md:px-8 md:py-5 xl:px-10 xl:py-6 bg-white text-black rounded-lg md:rounded-2xl xl:rounded-3xl hover:bg-neutral-200 transition-all shadow-xl flex items-center justify-center gap-2 md:gap-3 font-black uppercase text-[8px] md:text-[11px] xl:text-[12px] tracking-widest whitespace-nowrap"
+                          className="px-3.5 py-2 md:px-5 md:py-3 bg-white text-black rounded-lg md:rounded-xl hover:bg-neutral-200 transition-all shadow-xl flex items-center justify-center gap-2 font-black uppercase text-[8px] md:text-[9px] tracking-widest whitespace-nowrap"
                         >
                           Live Demo <ExternalLink className="w-3 h-3 md:w-4 md:h-4 xl:w-5 xl:h-5" />
                         </button>
@@ -469,32 +469,32 @@ export const Projects: React.FC = () => {
                 </div>
 
                 {/* Content Container */}
-                <div className="lg:col-span-5 space-y-6 md:space-y-10 xl:space-y-12">
-                  <div className="space-y-4 md:space-y-8">
-                    <div className="text-[9px] md:text-[14px] font-mono font-black text-blue-500 uppercase tracking-[0.3em] md:tracking-[0.6em]">
+                <div className="p-5 md:p-7">
+                  <div className="space-y-4">
+                    <div className="text-[9px] font-mono font-black text-blue-500 uppercase tracking-[0.3em]">
                        {project.subtitle}
                     </div>
-                    <h2 className="text-3xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-white tracking-tight leading-[1.15] md:leading-[1.1]">
+                    <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight leading-tight group-hover:text-blue-400 transition-colors">
                       {project.title}
                     </h2>
-                    <p className="text-neutral-400 leading-relaxed text-sm md:text-xl xl:text-2xl font-light tracking-tight">
+                    <p className="text-neutral-400 leading-relaxed text-sm md:text-base font-light line-clamp-3">
                       {project.description}
                     </p>
                   </div>
 
                   {/* Metrics Grid */}
-                  <div className="grid grid-cols-3 gap-4 md:gap-12 py-6 md:py-12 xl:py-16 border-y border-white/5">
+                  <div className="grid grid-cols-3 gap-3 py-5 border-y border-white/5">
                     {project.metrics.map((metric, i) => (
                       <div key={i} className="space-y-1 md:space-y-4">
-                        <div className="text-lg md:text-3xl xl:text-4xl font-black text-white tracking-tight">{metric.value}</div>
-                        <div className="text-[7px] md:text-[10px] text-neutral-600 font-mono font-black uppercase tracking-[0.1em]">{metric.label}</div>
+                        <div className="text-base md:text-lg font-black text-white tracking-tight truncate">{metric.value}</div>
+                        <div className="text-[7px] md:text-[9px] text-neutral-600 font-mono font-black uppercase tracking-[0.1em]">{metric.label}</div>
                       </div>
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="px-3 py-1.5 text-[9px] md:text-[11px] xl:text-[12px] font-mono font-black text-neutral-500 bg-white/[0.03] border border-white/5 rounded-lg md:rounded-2xl uppercase">
+                  <div className="flex flex-wrap gap-2 mt-5">
+                    {project.tags.slice(0, 4).map(tag => (
+                      <span key={tag} className="px-2.5 py-1 text-[8px] md:text-[9px] font-mono font-black text-neutral-500 bg-white/[0.03] border border-white/5 rounded-lg uppercase">
                         {tag}
                       </span>
                     ))}
@@ -502,7 +502,7 @@ export const Projects: React.FC = () => {
 
                   <button
                     onClick={() => toggleExpand(project.id)}
-                    className={`w-full py-4 md:py-8 xl:py-10 rounded-xl md:rounded-[2.5rem] xl:rounded-[3rem] border transition-all duration-500 flex items-center justify-center gap-3 md:gap-6 font-mono text-[9px] md:text-[12px] font-black tracking-[0.3em] md:tracking-[0.6em] uppercase ${
+                    className={`w-full mt-5 py-3.5 rounded-xl border transition-all duration-500 flex items-center justify-center gap-3 font-mono text-[9px] font-black tracking-[0.3em] uppercase ${
                       expandedId === project.id 
                       ? 'bg-blue-600 border-blue-500 text-white shadow-xl' 
                       : 'bg-white/5 border-white/10 text-neutral-400 hover:text-white'
